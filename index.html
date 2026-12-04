@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#73C85F" />
+    <title>سنابل — مزرعة صغيرة</title>
+    <link rel="icon" href="/favicon.svg" />
+  </head>
+  <body>
+    <div id="app">
+      <h1 class="sr-only">سنابل، مزرعة صغيرة</h1>
+      <p class="sr-only">
+        اختر بذور القمح أو الذرة، ثم اضغط قطعة أرض فارغة. بعد ثوانٍ اضغط المحصول الناضج.
+        اصنع علف الدجاج من قمحين وذرة في الخلاط، واشترِ الحظيرة من الدكان.
+      </p>
+      <canvas id="farm" width="1280" height="720" aria-label="حقل سنابل. اسحب للتحريك، واضغط الأرض للزراعة أو الحصاد."></canvas>
+
+      <header class="hud">
+        <div class="brand pill">
+          <svg class="mark" viewBox="0 0 48 48" aria-hidden="true">
+            <circle cx="24" cy="24" r="22" fill="#2F9E4F"/>
+            <path d="M24 36 V16" stroke="#F6E7A8" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M24 28c-6-1-9-6-9-11 5 1 9 5 9 11z" fill="#F6C445"/>
+            <path d="M24 24c6-1 9-6 9-11-5 1-9 5-9 11z" fill="#FFE38A"/>
+            <path d="M24 34c-5 0-8-4-8-8 5 1 8 4 8 8z" fill="#8FD46A"/>
+          </svg>
+          <div>
+            <div class="name">سنابل</div>
+            <div class="tag">مزرعة صغيرة</div>
+          </div>
+        </div>
+
+        <div class="level pill">
+          <div class="star" id="level-num">١</div>
+          <div class="level-copy">
+            <span id="level-label">المستوى ١</span>
+            <div class="xp" id="xp-track"><div id="xp-fill"></div></div>
+          </div>
+        </div>
+
+        <div class="spacer"></div>
+
+        <div class="coins pill" id="coin-pill">
+          <span class="coin-face" aria-hidden="true"></span>
+          <span id="coin-count">٠</span>
+          <span class="sr-only">عملة</span>
+        </div>
+        <button type="button" id="help" class="icon-btn" aria-label="مساعدة" title="مساعدة">؟</button>
+        <button type="button" id="mute" class="icon-btn" aria-pressed="false" aria-label="كتم الصوت" title="الصوت">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path class="speaker" d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/>
+            <path class="wave" d="M16 9c1.2 1 1.8 2 1.8 3S17.2 14 16 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <path class="slash" d="M6 6l12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </header>
+
+      <p id="hint" class="hint">اسحب للتحريك · اختر البذور ثم اضغط الأرض · المحصول الناضج يُحصد بضغطة</p>
+      <div id="toasts" aria-live="polite"></div>
+
+      <footer class="dock">
+        <div class="tools" role="group" aria-label="البذور">
+          <button type="button" id="tool-wheat" class="tool" aria-pressed="true">
+            <span class="tool-name">قمح</span>
+            <span class="tool-count" id="wheat-seed-count">٠</span>
+          </button>
+          <button type="button" id="tool-corn" class="tool" aria-pressed="false">
+            <span class="tool-name">ذرة</span>
+            <span class="tool-count" id="corn-seed-count">٠</span>
+          </button>
+        </div>
+        <div class="bag" id="bag" aria-label="المخزون"></div>
+        <button type="button" id="shop-open" class="shop-btn">الدكان</button>
+      </footer>
+
+      <dialog id="shop" aria-labelledby="shop-title"></dialog>
+
+      <div id="dialogue" class="dialogue" hidden>
+        <div class="portrait" id="portrait"></div>
+        <div class="bubble">
+          <div class="who" id="dlg-name">سامر</div>
+          <p id="dlg-text"></p>
+          <button type="button" id="dlg-next">حسنًا</button>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
